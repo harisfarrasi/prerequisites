@@ -1,0 +1,14 @@
+{
+  "domains": [
+    { "id": "software-engineering", "title": "Software engineering", "status": "mapped", "file": "software-engineering.json" },
+    { "id": "medicine", "title": "Medicine", "status": "not_mapped" },
+    { "id": "law", "title": "Law", "status": "not_mapped" },
+    { "id": "accounting", "title": "Accounting", "status": "not_mapped" },
+    { "id": "civil-engineering", "title": "Civil engineering", "status": "not_mapped" },
+    { "id": "electrical-engineering", "title": "Electrical engineering", "status": "not_mapped" },
+    { "id": "statistics", "title": "Statistics", "status": "not_mapped" },
+    { "id": "design", "title": "Design", "status": "not_mapped" },
+    { "id": "music", "title": "Music", "status": "not_mapped" },
+    { "id": "nursing", "title": "Nursing", "status": "not_mapped" }
+  ]
+}

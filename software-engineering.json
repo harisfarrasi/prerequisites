@@ -1,0 +1,457 @@
+{
+  "id": "software-engineering",
+  "title": "Software engineering, from zero to employable",
+  "version": 1,
+  "nodes": [
+    {
+      "id": "computer-basics",
+      "title": "How a computer runs a program",
+      "requires": []
+    },
+    {
+      "id": "files-and-os",
+      "title": "Files, paths and the shell environment",
+      "requires": [
+        "computer-basics"
+      ]
+    },
+    {
+      "id": "terminal",
+      "title": "Working in a terminal",
+      "requires": [
+        "files-and-os"
+      ]
+    },
+    {
+      "id": "text-editor",
+      "title": "An editor you can drive",
+      "requires": [
+        "terminal"
+      ]
+    },
+    {
+      "id": "version-control-basics",
+      "title": "Version control: commit and history",
+      "requires": [
+        "text-editor"
+      ]
+    },
+    {
+      "id": "programming-basics",
+      "title": "A first programming language",
+      "requires": [
+        "computer-basics"
+      ]
+    },
+    {
+      "id": "variables-and-types",
+      "title": "Values, types and scope",
+      "requires": [
+        "programming-basics"
+      ]
+    },
+    {
+      "id": "control-flow",
+      "title": "Branches and loops",
+      "requires": [
+        "variables-and-types"
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Functions and parameters",
+      "requires": [
+        "control-flow"
+      ]
+    },
+    {
+      "id": "collections",
+      "title": "Lists, maps and sets",
+      "requires": [
+        "functions"
+      ]
+    },
+    {
+      "id": "errors-and-exceptions",
+      "title": "Errors, exceptions and failure paths",
+      "requires": [
+        "functions"
+      ]
+    },
+    {
+      "id": "debugging",
+      "title": "Debugging a running program",
+      "requires": [
+        "errors-and-exceptions",
+        "terminal"
+      ]
+    },
+    {
+      "id": "testing-basics",
+      "title": "Automated tests",
+      "requires": [
+        "errors-and-exceptions"
+      ]
+    },
+    {
+      "id": "data-structures",
+      "title": "Data structures and their costs",
+      "requires": [
+        "collections"
+      ]
+    },
+    {
+      "id": "algorithms-basics",
+      "title": "Searching, sorting and complexity",
+      "requires": [
+        "data-structures"
+      ]
+    },
+    {
+      "id": "git-branching",
+      "title": "Branches, merges and conflicts",
+      "requires": [
+        "version-control-basics"
+      ]
+    },
+    {
+      "id": "code-review",
+      "title": "Reading and reviewing a change",
+      "requires": [
+        "git-branching",
+        "functions"
+      ]
+    },
+    {
+      "id": "refactoring",
+      "title": "Refactoring without breaking behaviour",
+      "requires": [
+        "code-review",
+        "testing-basics"
+      ]
+    },
+    {
+      "id": "html",
+      "title": "HTML structure",
+      "requires": [
+        "text-editor"
+      ]
+    },
+    {
+      "id": "css",
+      "title": "CSS layout and responsive design",
+      "requires": [
+        "html"
+      ]
+    },
+    {
+      "id": "http-basics",
+      "title": "HTTP: requests, responses, status codes",
+      "requires": [
+        "computer-basics"
+      ]
+    },
+    {
+      "id": "browser-devtools",
+      "title": "Browser devtools",
+      "requires": [
+        "html",
+        "http-basics"
+      ]
+    },
+    {
+      "id": "javascript-in-browser",
+      "title": "JavaScript in the browser",
+      "requires": [
+        "css",
+        "programming-basics"
+      ]
+    },
+    {
+      "id": "dom-and-events",
+      "title": "The DOM and events",
+      "requires": [
+        "javascript-in-browser"
+      ]
+    },
+    {
+      "id": "async-js",
+      "title": "Asynchronous JavaScript",
+      "requires": [
+        "dom-and-events",
+        "errors-and-exceptions"
+      ]
+    },
+    {
+      "id": "fetch-and-apis",
+      "title": "Calling an API from the browser",
+      "requires": [
+        "async-js",
+        "http-basics"
+      ]
+    },
+    {
+      "id": "ui-state",
+      "title": "UI state and rendering",
+      "requires": [
+        "dom-and-events"
+      ]
+    },
+    {
+      "id": "frontend-frameworks",
+      "title": "A frontend framework",
+      "requires": [
+        "ui-state",
+        "fetch-and-apis"
+      ]
+    },
+    {
+      "id": "accessibility",
+      "title": "Accessibility basics",
+      "requires": [
+        "html",
+        "css"
+      ]
+    },
+    {
+      "id": "node-runtime",
+      "title": "A server-side JavaScript runtime",
+      "requires": [
+        "functions",
+        "files-and-os"
+      ]
+    },
+    {
+      "id": "package-managers",
+      "title": "Dependencies and package managers",
+      "requires": [
+        "node-runtime"
+      ]
+    },
+    {
+      "id": "environment-config",
+      "title": "Configuration and environment variables",
+      "requires": [
+        "package-managers"
+      ]
+    },
+    {
+      "id": "rest-apis",
+      "title": "Designing a REST API",
+      "requires": [
+        "http-basics",
+        "node-runtime"
+      ]
+    },
+    {
+      "id": "input-validation",
+      "title": "Validating input at the boundary",
+      "requires": [
+        "rest-apis",
+        "errors-and-exceptions"
+      ]
+    },
+    {
+      "id": "sql-basics",
+      "title": "Relational data and SQL",
+      "requires": [
+        "data-structures"
+      ]
+    },
+    {
+      "id": "data-modeling",
+      "title": "Modelling data and relationships",
+      "requires": [
+        "sql-basics"
+      ]
+    },
+    {
+      "id": "auth-basics",
+      "title": "Authentication and sessions",
+      "requires": [
+        "rest-apis",
+        "http-basics"
+      ]
+    },
+    {
+      "id": "authorization",
+      "title": "Permissions and roles",
+      "requires": [
+        "auth-basics",
+        "data-modeling"
+      ]
+    },
+    {
+      "id": "secrets-management",
+      "title": "Secrets and credentials handling",
+      "requires": [
+        "environment-config",
+        "auth-basics"
+      ]
+    },
+    {
+      "id": "owasp-basics",
+      "title": "Common web vulnerabilities",
+      "requires": [
+        "input-validation",
+        "authorization"
+      ]
+    },
+    {
+      "id": "dependency-hygiene",
+      "title": "Keeping dependencies honest",
+      "requires": [
+        "package-managers",
+        "owasp-basics"
+      ]
+    },
+    {
+      "id": "operating-systems",
+      "title": "Processes, memory and scheduling",
+      "requires": [
+        "computer-basics"
+      ]
+    },
+    {
+      "id": "networking-basics",
+      "title": "DNS, TCP/TLS and what a request crosses",
+      "requires": [
+        "http-basics",
+        "operating-systems"
+      ]
+    },
+    {
+      "id": "concurrency-basics",
+      "title": "Concurrency and race conditions",
+      "requires": [
+        "operating-systems",
+        "functions"
+      ]
+    },
+    {
+      "id": "caching",
+      "title": "Caching and invalidation",
+      "requires": [
+        "concurrency-basics",
+        "sql-basics"
+      ]
+    },
+    {
+      "id": "queues-and-jobs",
+      "title": "Background jobs and queues",
+      "requires": [
+        "concurrency-basics",
+        "rest-apis"
+      ]
+    },
+    {
+      "id": "logging",
+      "title": "Structured logging",
+      "requires": [
+        "errors-and-exceptions",
+        "environment-config"
+      ]
+    },
+    {
+      "id": "monitoring",
+      "title": "Metrics, alerting and dashboards",
+      "requires": [
+        "logging",
+        "networking-basics"
+      ]
+    },
+    {
+      "id": "containers",
+      "title": "Containers and images",
+      "requires": [
+        "operating-systems",
+        "package-managers"
+      ]
+    },
+    {
+      "id": "ci-cd",
+      "title": "Continuous integration and delivery",
+      "requires": [
+        "testing-basics",
+        "git-branching",
+        "containers"
+      ]
+    },
+    {
+      "id": "cloud-basics",
+      "title": "Running on a cloud provider",
+      "requires": [
+        "networking-basics",
+        "containers"
+      ]
+    },
+    {
+      "id": "deployment",
+      "title": "Deploying and rolling back",
+      "requires": [
+        "ci-cd",
+        "cloud-basics",
+        "environment-config"
+      ]
+    },
+    {
+      "id": "performance-basics",
+      "title": "Finding and fixing a slow path",
+      "requires": [
+        "monitoring",
+        "caching",
+        "algorithms-basics"
+      ]
+    },
+    {
+      "id": "incident-response",
+      "title": "Handling an outage",
+      "requires": [
+        "monitoring",
+        "deployment"
+      ]
+    },
+    {
+      "id": "writing-docs",
+      "title": "Writing a design note and a runbook",
+      "requires": [
+        "code-review",
+        "logging"
+      ]
+    },
+    {
+      "id": "working-in-a-team",
+      "title": "Working inside a team's process",
+      "requires": [
+        "code-review",
+        "writing-docs"
+      ]
+    },
+    {
+      "id": "estimation",
+      "title": "Estimating work",
+      "requires": [
+        "working-in-a-team",
+        "refactoring"
+      ]
+    },
+    {
+      "id": "code-reading-at-scale",
+      "title": "Reading an unfamiliar codebase",
+      "requires": [
+        "code-review",
+        "git-branching",
+        "debugging"
+      ]
+    },
+    {
+      "id": "specialisation",
+      "title": "Choosing a specialisation",
+      "requires": [
+        "frontend-frameworks",
+        "deployment",
+        "code-reading-at-scale"
+      ]
+    }
+  ]
+}
