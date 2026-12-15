@@ -82,13 +82,15 @@ with `--public-url /` and open `docs/index.html` through a local server.
 The domains are the broad fields of **ISCED-F 2013** (UNESCO Institute for
 Statistics, *International Standard Classification of Education: Fields of
 Education and Training 2013*, Appendix I, <https://unesdoc.unesco.org/ark:/48223/pf0000235049>).
-Each broad field (12 of them) carries its narrow fields (58) verbatim as codes
-and titles; the codes are the ids and are not shown on the page.
+All three levels it defines are here, verbatim as codes and titles: 12 broad
+fields, their 58 narrow fields, and the 149 detailed fields below them. The
+codes are the ids and are not shown on the page.
 
 Every edge in this file is a classification edge: a narrow field *is a subfield
 of* its broad field. That is not the same claim as "you must know this before
 that", which is why the edge kind is part of the file.
 
-What is not here yet: the detailed fields below the narrow level, and the
-deeper levels that need their own official classification (MeSH for medicine,
-ACM CCS for computing, MSC for mathematics). Nothing is invented to fill a gap.
+ISCED-F stops at the detailed field, so this tree stops there too. Anything
+deeper has to come from the standard of the field itself (MSC for mathematics,
+ACM CCS for computing, MeSH for medicine), which is a separate step. Nothing is
+invented to fill a gap.
