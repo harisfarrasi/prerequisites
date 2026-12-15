@@ -11,9 +11,31 @@ the explanation. Each layer presupposes the one under it. This repository only r
 
 - Not a curriculum, a course, or a tutorial.
 - Not a summary of any subject. The map tells you what to read first, not what to read.
-- Not a mind map. You drill down: pick a domain, start at a root, open a node, follow the chain to something you
-  can do today.
+- Not a mind map. It is one tree on one page: click a keyword and the next level opens under it, indented. The
+  tree runs from a domain down to the increasingly specific things that depend on it.
 - Not a timeline. Depth is not duration.
+
+## Where the tree comes from
+
+The domain tree is the official classification, not one written here:
+
+- **Broad fields and narrow fields**: ISCED-F 2013, UNESCO Institute for Statistics, *International Standard
+  Classification of Education: Fields of education and training 2013 (ISCED-F 2013) - detailed field descriptions*
+  (2015), Appendix I "ISCED-F 2013: List of possible codes". Broad field codes (two digits) and narrow field codes
+  (three digits) are taken verbatim; the code is the node id and is not shown on the page.
+- The detailed field level (four digits) is not included yet.
+- Deeper levels for a single domain will come from that domain's own classification: MeSH for medicine, the ACM
+  Computing Classification System for computing, MSC for mathematics. None of those are in the repository yet.
+
+A map declares what its edges mean, so a classification tree is never mixed with prerequisite edges:
+
+```json
+{ "id": "isced-f-2013", "edge": "is_a_subfield_of", "nodes": [ { "id": "011", "title": "Education", "requires": ["01"] } ] }
+```
+
+`edge` is either `is_a_subfield_of` (a classification: every node has exactly one parent) or `prerequisite`
+(what must come before what). `validate.mjs` rejects a map without one, and rejects a subfield node with more than
+one parent.
 
 ## What is mapped
 
@@ -26,7 +48,7 @@ Only **software engineering** is filled in. The other domains are listed in `ind
 index.json                   the domain list: { id, title, status, file? }
 software-engineering.json    one map: { id, title, version, nodes[] }
                              each node: { id, title, requires[] }
-index.html                   the whole site: reads the JSON, no build step
+index.html                   the whole site: one page, one tree, no build step
 validate.mjs                 checks the index and every mapped map
 ```
 

@@ -70,8 +70,8 @@ async function expandDomain(domain, kids) {
       dependents.get(need).push(node.id);
     }
   }
-  const roots = map.nodes.filter((n) => n.requires.length === 0);
-  for (const root of roots) renderNode(kids, root, byId, dependents, new Set());
+  const start = domain.root ? [byId.get(domain.root)].filter(Boolean) : map.nodes.filter((n) => n.requires.length === 0);
+  for (const root of start) renderNode(kids, root, byId, dependents, new Set());
 }
 
 async function boot() {

@@ -9,10 +9,12 @@ const root = dirname(fileURLToPath(import.meta.url));
 const errors = [];
 const fail = (where, message) => errors.push(`${where}: ${message}`);
 const NODE_FIELDS = new Set(["id", "title", "requires"]);
+const EDGES = new Set(["prerequisite", "is_a_subfield_of"]);
 const STATUSES = new Set(["mapped", "not_mapped"]);
 
 function checkMap(file, data) {
   if (typeof data?.id !== "string" || !data.id) fail(file, "map needs a string id");
+  if (!EDGES.has(data?.edge)) fail(file, `edge must be one of ${[...EDGES].join(", ")}`);
   if (typeof data?.title !== "string" || !data.title) fail(file, "map needs a string title");
   if (!Array.isArray(data?.nodes) || data.nodes.length === 0) {
     fail(file, "map needs a non-empty nodes array");
@@ -37,6 +39,12 @@ function checkMap(file, data) {
       if (typeof need !== "string" || !need) fail(`${file} node ${node.id}`, "requires a non-string id");
       else if (!ids.has(need)) fail(`${file} node ${node.id}`, `requires "${need}", which no node defines`);
       else if (need === node.id) fail(`${file} node ${node.id}`, "requires itself");
+    }
+  }
+  if (data.edge === "is_a_subfield_of") {
+    // A classification node is a subfield of exactly one parent, so a chain never forks upward.
+    for (const node of data.nodes) {
+      if ((node.requires ?? []).length > 1) fail(`${file} node ${node.id}`, "is_a_subfield_of allows exactly one parent");
     }
   }
   const byId = new Map(data.nodes.map((n) => [n.id, n]));
@@ -77,6 +85,7 @@ for (const domain of index.domains ?? []) {
   if (domain?.status === "mapped") {
     mapped += 1;
     if (typeof domain.file !== "string" || !domain.file) { fail(where, "is mapped but has no file"); continue; }
+    if (typeof domain.root !== "string" || !domain.root) fail(where, "is mapped but has no root");
     let data;
     try {
       data = JSON.parse(readFileSync(join(root, domain.file), "utf8"));
@@ -84,7 +93,9 @@ for (const domain of index.domains ?? []) {
       fail(where, `is mapped but ${domain.file} cannot be read: ${error.message}`);
       continue;
     }
-    if (data.id !== domain.id) fail(where, `map id "${data.id}" does not match the domain id`);
+    if (data.edge === "is_a_subfield_of" && domain.root && !data.nodes.some((n) => n.id === domain.root)) {
+      fail(where, `root "${domain.root}" is not a node in ${domain.file}`);
+    }
     const { nodes, edges } = checkMap(domain.file, data);
     console.log(`${domain.id}: ${nodes} nodes, ${edges} edges`);
   }

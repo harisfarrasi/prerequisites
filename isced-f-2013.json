@@ -1,0 +1,474 @@
+{
+  "id": "isced-f-2013",
+  "title": "ISCED-F 2013",
+  "version": 1,
+  "edge": "is_a_subfield_of",
+  "nodes": [
+    {
+      "id": "00",
+      "title": "Generic programmes and qualifications",
+      "requires": []
+    },
+    {
+      "id": "01",
+      "title": "Education",
+      "requires": []
+    },
+    {
+      "id": "02",
+      "title": "Arts and humanities",
+      "requires": []
+    },
+    {
+      "id": "03",
+      "title": "Social sciences, journalism and information",
+      "requires": []
+    },
+    {
+      "id": "04",
+      "title": "Business, administration and law",
+      "requires": []
+    },
+    {
+      "id": "05",
+      "title": "Natural sciences, mathematics and statistics",
+      "requires": []
+    },
+    {
+      "id": "06",
+      "title": "Information and Communication Technologies (ICTs)",
+      "requires": []
+    },
+    {
+      "id": "07",
+      "title": "Engineering, manufacturing and construction",
+      "requires": []
+    },
+    {
+      "id": "08",
+      "title": "Agriculture, forestry, fisheries and veterinary",
+      "requires": []
+    },
+    {
+      "id": "09",
+      "title": "Health and welfare",
+      "requires": []
+    },
+    {
+      "id": "10",
+      "title": "Services",
+      "requires": []
+    },
+    {
+      "id": "99",
+      "title": "Field unknown",
+      "requires": []
+    },
+    {
+      "id": "000",
+      "title": "Generic programmes and qualifications not further defined",
+      "requires": [
+        "00"
+      ]
+    },
+    {
+      "id": "001",
+      "title": "Basic programmes and qualifications",
+      "requires": [
+        "00"
+      ]
+    },
+    {
+      "id": "002",
+      "title": "Literacy and numeracy",
+      "requires": [
+        "00"
+      ]
+    },
+    {
+      "id": "003",
+      "title": "Personal skills and development",
+      "requires": [
+        "00"
+      ]
+    },
+    {
+      "id": "009",
+      "title": "Generic programmes and qualifications not elsewhere classified",
+      "requires": [
+        "00"
+      ]
+    },
+    {
+      "id": "011",
+      "title": "Education",
+      "requires": [
+        "01"
+      ]
+    },
+    {
+      "id": "018",
+      "title": "Inter-disciplinary programmes and qualifications involving education",
+      "requires": [
+        "01"
+      ]
+    },
+    {
+      "id": "020",
+      "title": "Arts and humanities not further defined",
+      "requires": [
+        "02"
+      ]
+    },
+    {
+      "id": "021",
+      "title": "Arts",
+      "requires": [
+        "02"
+      ]
+    },
+    {
+      "id": "022",
+      "title": "Humanities (except languages)",
+      "requires": [
+        "02"
+      ]
+    },
+    {
+      "id": "023",
+      "title": "Languages",
+      "requires": [
+        "02"
+      ]
+    },
+    {
+      "id": "028",
+      "title": "Inter-disciplinary programmes and qualifications involving arts and humanities",
+      "requires": [
+        "02"
+      ]
+    },
+    {
+      "id": "029",
+      "title": "Arts and humanities not elsewhere classified",
+      "requires": [
+        "02"
+      ]
+    },
+    {
+      "id": "030",
+      "title": "Social sciences, journalism and information not further defined",
+      "requires": [
+        "03"
+      ]
+    },
+    {
+      "id": "031",
+      "title": "Social and behavioural sciences",
+      "requires": [
+        "03"
+      ]
+    },
+    {
+      "id": "032",
+      "title": "Journalism and information",
+      "requires": [
+        "03"
+      ]
+    },
+    {
+      "id": "038",
+      "title": "Inter-disciplinary programmes and qualifications involving social sciences, journalism and information",
+      "requires": [
+        "03"
+      ]
+    },
+    {
+      "id": "039",
+      "title": "Social sciences, journalism and information not elsewhere classified",
+      "requires": [
+        "03"
+      ]
+    },
+    {
+      "id": "040",
+      "title": "Business, administration and law not further defined",
+      "requires": [
+        "04"
+      ]
+    },
+    {
+      "id": "041",
+      "title": "Business and administration",
+      "requires": [
+        "04"
+      ]
+    },
+    {
+      "id": "042",
+      "title": "Law",
+      "requires": [
+        "04"
+      ]
+    },
+    {
+      "id": "048",
+      "title": "Inter-disciplinary programmes and qualifications involving business, administration and law",
+      "requires": [
+        "04"
+      ]
+    },
+    {
+      "id": "049",
+      "title": "Business, administration and law not elsewhere classified",
+      "requires": [
+        "04"
+      ]
+    },
+    {
+      "id": "050",
+      "title": "Natural sciences, mathematics and statistics not further defined",
+      "requires": [
+        "05"
+      ]
+    },
+    {
+      "id": "051",
+      "title": "Biological and related sciences",
+      "requires": [
+        "05"
+      ]
+    },
+    {
+      "id": "052",
+      "title": "Environment",
+      "requires": [
+        "05"
+      ]
+    },
+    {
+      "id": "053",
+      "title": "Physical sciences",
+      "requires": [
+        "05"
+      ]
+    },
+    {
+      "id": "054",
+      "title": "Mathematics and statistics",
+      "requires": [
+        "05"
+      ]
+    },
+    {
+      "id": "058",
+      "title": "Inter-disciplinary programmes and qualifications involving natural sciences, mathematics and statistics",
+      "requires": [
+        "05"
+      ]
+    },
+    {
+      "id": "059",
+      "title": "Natural sciences, mathematics and statistics not elsewhere classified",
+      "requires": [
+        "05"
+      ]
+    },
+    {
+      "id": "061",
+      "title": "Information and Communication Technologies (ICTs)",
+      "requires": [
+        "06"
+      ]
+    },
+    {
+      "id": "068",
+      "title": "Inter-disciplinary programmes and qualifications involving Information and Communication Technologies (ICTs)",
+      "requires": [
+        "06"
+      ]
+    },
+    {
+      "id": "070",
+      "title": "Engineering, manufacturing and construction not further defined",
+      "requires": [
+        "07"
+      ]
+    },
+    {
+      "id": "071",
+      "title": "Engineering and engineering trades",
+      "requires": [
+        "07"
+      ]
+    },
+    {
+      "id": "072",
+      "title": "Manufacturing and processing",
+      "requires": [
+        "07"
+      ]
+    },
+    {
+      "id": "073",
+      "title": "Architecture and construction",
+      "requires": [
+        "07"
+      ]
+    },
+    {
+      "id": "078",
+      "title": "Inter-disciplinary programmes and qualifications involving engineering, manufacturing and construction",
+      "requires": [
+        "07"
+      ]
+    },
+    {
+      "id": "079",
+      "title": "Engineering, manufacturing and construction not elsewhere classified",
+      "requires": [
+        "07"
+      ]
+    },
+    {
+      "id": "080",
+      "title": "Agriculture, forestry, fisheries and veterinary not further defined",
+      "requires": [
+        "08"
+      ]
+    },
+    {
+      "id": "081",
+      "title": "Agriculture",
+      "requires": [
+        "08"
+      ]
+    },
+    {
+      "id": "082",
+      "title": "Forestry",
+      "requires": [
+        "08"
+      ]
+    },
+    {
+      "id": "083",
+      "title": "Fisheries",
+      "requires": [
+        "08"
+      ]
+    },
+    {
+      "id": "084",
+      "title": "Veterinary",
+      "requires": [
+        "08"
+      ]
+    },
+    {
+      "id": "088",
+      "title": "Inter-disciplinary programmes and qualifications involving agriculture, forestry, fisheries and veterinary",
+      "requires": [
+        "08"
+      ]
+    },
+    {
+      "id": "089",
+      "title": "Agriculture, forestry, fisheries and veterinary not elsewhere classified",
+      "requires": [
+        "08"
+      ]
+    },
+    {
+      "id": "090",
+      "title": "Health and welfare not further defined",
+      "requires": [
+        "09"
+      ]
+    },
+    {
+      "id": "091",
+      "title": "Health",
+      "requires": [
+        "09"
+      ]
+    },
+    {
+      "id": "092",
+      "title": "Welfare",
+      "requires": [
+        "09"
+      ]
+    },
+    {
+      "id": "098",
+      "title": "Inter-disciplinary programmes and qualifications involving health and welfare",
+      "requires": [
+        "09"
+      ]
+    },
+    {
+      "id": "099",
+      "title": "Health and welfare not elsewhere classified",
+      "requires": [
+        "09"
+      ]
+    },
+    {
+      "id": "100",
+      "title": "Services not further defined",
+      "requires": [
+        "10"
+      ]
+    },
+    {
+      "id": "101",
+      "title": "Personal services",
+      "requires": [
+        "10"
+      ]
+    },
+    {
+      "id": "102",
+      "title": "Hygiene and occupational health services",
+      "requires": [
+        "10"
+      ]
+    },
+    {
+      "id": "103",
+      "title": "Security services",
+      "requires": [
+        "10"
+      ]
+    },
+    {
+      "id": "104",
+      "title": "Transport services",
+      "requires": [
+        "10"
+      ]
+    },
+    {
+      "id": "108",
+      "title": "Inter-disciplinary programmes and qualifications involving services",
+      "requires": [
+        "10"
+      ]
+    },
+    {
+      "id": "109",
+      "title": "Services not elsewhere classified",
+      "requires": [
+        "10"
+      ]
+    },
+    {
+      "id": "999",
+      "title": "Field unknown",
+      "requires": [
+        "99"
+      ]
+    }
+  ]
+}

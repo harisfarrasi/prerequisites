@@ -1,14 +1,81 @@
 {
   "domains": [
-    { "id": "software-engineering", "title": "Software engineering", "status": "mapped", "file": "software-engineering.json" },
-    { "id": "medicine", "title": "Medicine", "status": "not_mapped" },
-    { "id": "law", "title": "Law", "status": "not_mapped" },
-    { "id": "accounting", "title": "Accounting", "status": "not_mapped" },
-    { "id": "civil-engineering", "title": "Civil engineering", "status": "not_mapped" },
-    { "id": "electrical-engineering", "title": "Electrical engineering", "status": "not_mapped" },
-    { "id": "statistics", "title": "Statistics", "status": "not_mapped" },
-    { "id": "design", "title": "Design", "status": "not_mapped" },
-    { "id": "music", "title": "Music", "status": "not_mapped" },
-    { "id": "nursing", "title": "Nursing", "status": "not_mapped" }
+    {
+      "id": "00",
+      "title": "Generic programmes and qualifications",
+      "status": "mapped",
+      "file": "isced-f-2013.json",
+      "root": "00"
+    },
+    {
+      "id": "01",
+      "title": "Education",
+      "status": "mapped",
+      "file": "isced-f-2013.json",
+      "root": "01"
+    },
+    {
+      "id": "02",
+      "title": "Arts and humanities",
+      "status": "mapped",
+      "file": "isced-f-2013.json",
+      "root": "02"
+    },
+    {
+      "id": "03",
+      "title": "Social sciences, journalism and information",
+      "status": "mapped",
+      "file": "isced-f-2013.json",
+      "root": "03"
+    },
+    {
+      "id": "04",
+      "title": "Business, administration and law",
+      "status": "mapped",
+      "file": "isced-f-2013.json",
+      "root": "04"
+    },
+    {
+      "id": "05",
+      "title": "Natural sciences, mathematics and statistics",
+      "status": "mapped",
+      "file": "isced-f-2013.json",
+      "root": "05"
+    },
+    {
+      "id": "06",
+      "title": "Information and Communication Technologies (ICTs)",
+      "status": "mapped",
+      "file": "isced-f-2013.json",
+      "root": "06"
+    },
+    {
+      "id": "07",
+      "title": "Engineering, manufacturing and construction",
+      "status": "mapped",
+      "file": "isced-f-2013.json",
+      "root": "07"
+    },
+    {
+      "id": "08",
+      "title": "Agriculture, forestry, fisheries and veterinary",
+      "status": "mapped",
+      "file": "isced-f-2013.json",
+      "root": "08"
+    },
+    {
+      "id": "09",
+      "title": "Health and welfare",
+      "status": "mapped",
+      "file": "isced-f-2013.json",
+      "root": "09"
+    },
+    {
+      "id": "10",
+      "title": "Services",
+      "status": "mapped",
+      "file": "isced-f-2013.json",
+      "root": "10"
+    }
   ]
 }
