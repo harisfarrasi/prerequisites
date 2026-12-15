@@ -28,9 +28,12 @@
       "formats": "PDF (complete scheme); searchable at zbMATH and MathSciNet; SKOS from third parties",
       "redistribution": "allowed_with_conditions",
       "conditions": "Attribution to Mathematical Reviews and zbMATH Open; non-commercial use only; share-alike on derived data.",
-      "imported": false,
+      "imported": true,
       "planned_file": "maps/msc-2020.json",
-      "evidence": "zbMATH Open: 'jointly published by Mathematical Reviews and zbMATH Open under a Creative Commons CC-BY-NC-SA license'."
+      "evidence": "zbMATH Open: 'jointly published by Mathematical Reviews and zbMATH Open under a Creative Commons CC-BY-NC-SA license'.",
+      "imported_file": "maps/msc-2020.json",
+      "node_count": 6603,
+      "levels_detail": "63 top areas (xx-XX), 534 subdisciplines (xxAxx), 6006 subjects (xxA05)"
     },
     {
       "id": "mesh",
