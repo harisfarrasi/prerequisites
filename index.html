@@ -15,7 +15,10 @@
   .kids.open { grid-template-rows:1fr; }
   @media (prefers-reduced-motion: reduce) { .kids { transition:none; } }
   .k { appearance:none; -webkit-appearance:none; background:none; border:0; padding:3px 0; margin:0;
-       font:inherit; color:inherit; text-align:left; cursor:pointer; display:block; width:100%; }
+       font:inherit; color:inherit; text-align:left; cursor:pointer; display:flex; align-items:baseline;
+       gap:8px; width:100%; }
+  .k .ic { width:15px; height:15px; flex:none; align-self:center; color:#b0b0b0; }
+  .k.leaf .ic { color:#cfcfcf; }
   .k:hover { text-decoration:underline; text-underline-offset:2px; }
   .k.leaf { cursor:default; }
   .k.leaf:hover { text-decoration:none; }
