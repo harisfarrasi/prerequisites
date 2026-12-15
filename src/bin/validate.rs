@@ -4,6 +4,7 @@
 //! classification node with more than one parent, a domain that claims to be
 //! mapped without a map behind it, and a map from another publisher that does
 //! not carry its licence.
+//! The build output for the page lives on the gh-pages branch; main holds sources only.
 
 use std::collections::{HashMap, HashSet};
 use std::fs;
