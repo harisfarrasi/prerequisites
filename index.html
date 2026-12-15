@@ -6,8 +6,8 @@
 <title>Prerequisites</title>
 
 <script type="module">
-import init, * as bindings from './prerequisites-a22761cf5408b4f4.js';
-const wasm = await init({ module_or_path: './prerequisites-a22761cf5408b4f4_bg.wasm' });
+import init, * as bindings from '/prerequisites/prerequisites-b3195251f56b898f.js';
+const wasm = await init({ module_or_path: '/prerequisites/prerequisites-b3195251f56b898f_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -26,14 +26,17 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
   .kids.open { grid-template-rows:1fr; }
   @media (prefers-reduced-motion: reduce) { .kids { transition:none; } }
   .k { appearance:none; -webkit-appearance:none; background:none; border:0; padding:3px 0; margin:0;
-       font:inherit; color:inherit; text-align:left; cursor:pointer; display:block; width:100%; }
+       font:inherit; color:inherit; text-align:left; cursor:pointer; display:flex; align-items:baseline;
+       gap:8px; width:100%; }
+  .k .ic { width:15px; height:15px; flex:none; align-self:center; color:#b0b0b0; }
+  .k.leaf .ic { color:#cfcfcf; }
   .k:hover { text-decoration:underline; text-underline-offset:2px; }
   .k.leaf { cursor:default; }
   .k.leaf:hover { text-decoration:none; }
   .hint { max-width:720px; margin:0 auto 18px; color:#666; font-size:13px; }
   @media (max-width:520px){ body{font-size:17px} }
 </style>
-<link rel="modulepreload" href="./prerequisites-a22761cf5408b4f4.js" crossorigin="anonymous" integrity="sha384-6/zv9XzqTjJY71y2vaVx07WYg/iQ6RPQGbLMvn2kMLVuGTznWyEf5xJ9s2Zi+yCc"><link rel="preload" href="./prerequisites-a22761cf5408b4f4_bg.wasm" crossorigin="anonymous" integrity="sha384-EALohcqmMmgTUYIIliHInXo/2tfW1EPWdjk7MmdaoN1LKCvOmjNO2oCqwuSqzvea" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="/prerequisites/prerequisites-b3195251f56b898f.js" crossorigin="anonymous" integrity="sha384-a+sWoveKq+WyTyTzpQwP53QIW6HR/Gbh/T7NBjHV8RSi5tVVbrDI6BKIATsyeV/Q"><link rel="preload" href="/prerequisites/prerequisites-b3195251f56b898f_bg.wasm" crossorigin="anonymous" integrity="sha384-J2+Apw33CttSGiKJukyNrDdDsvvavvS8Y7JBsDvuhhLHaKkiatUDGjJGITWzsJPw" as="fetch" type="application/wasm"></head>
 <body>
 <noscript>This page is a Rust + WebAssembly app and needs JavaScript and WebAssembly enabled.</noscript>
 </body>
