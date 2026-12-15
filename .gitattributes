@@ -1,4 +1,0 @@
-# Build output: trunk writes docs/ from src/ and index.html.
-# Keep the generated files out of the language statistics so the repo reads as Rust.
-docs/** linguist-generated=true
-docs/** linguist-vendored=true
