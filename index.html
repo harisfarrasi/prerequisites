@@ -6,8 +6,8 @@
 <title>Prerequisites</title>
 
 <script type="module">
-import init, * as bindings from '/prerequisites-470454e3ab56b71d.js';
-const wasm = await init({ module_or_path: '/prerequisites-470454e3ab56b71d_bg.wasm' });
+import init, * as bindings from '/prerequisites-1bad8c11154fcd8.js';
+const wasm = await init({ module_or_path: '/prerequisites-1bad8c11154fcd8_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -36,9 +36,17 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
   .k.leaf { cursor:default; }
   .k.leaf:hover { text-decoration:none; }
   .hint { max-width:720px; margin:0 auto 18px; color:#666; font-size:13px; }
+  #detail { position:sticky; bottom:0; max-width:720px; margin:0 auto; padding:10px 0 14px;
+            background:#fff; border-top:1px solid #e3e3e3; font-size:13px; }
+  #detail.empty { color:#8a8a8a; }
+  #detail .code { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; color:#6b6b6b; font-size:12px; }
+  #detail h2 { font-size:15px; margin:2px 0 4px; }
+  #detail .path { color:#777; margin:0 0 6px; }
+  #detail .def { margin:0 0 6px; max-height:5.6em; overflow:auto; }
+  #detail .meta { color:#555; margin:0 0 2px; }
   @media (max-width:520px){ body{font-size:17px} }
 </style>
-<link rel="modulepreload" href="/prerequisites-470454e3ab56b71d.js" crossorigin="anonymous" integrity="sha384-KeTI18xRE6r/M2AwVzh7UmMnE6Jm+YXLiHb5RoAZ0q+cHUnpUenvBSJqCT+7hElH"><link rel="preload" href="/prerequisites-470454e3ab56b71d_bg.wasm" crossorigin="anonymous" integrity="sha384-B8K73xgB10tXjAvFwtFsWRu7itPvega0XWPl0gv6TOVvdMIzmSxpEFZOoVmC+K67" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="/prerequisites-1bad8c11154fcd8.js" crossorigin="anonymous" integrity="sha384-AK1V0JZiX1x4zpVAzsG5QsQGQOF5SH5M6zrGSW8v1nNOmJfYlk9+/0gKbneicrUf"><link rel="preload" href="/prerequisites-1bad8c11154fcd8_bg.wasm" crossorigin="anonymous" integrity="sha384-8Yz8AOxmJIIsl4RKWVBjlr7fjm0wdfXvpA21mIhe0NGEY6AI8GpizBzLZD8jCX84" as="fetch" type="application/wasm"></head>
 <body>
 <noscript>This page is a Rust + WebAssembly app and needs JavaScript and WebAssembly enabled.</noscript>
 </body>
