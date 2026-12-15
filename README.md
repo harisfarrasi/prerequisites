@@ -66,12 +66,16 @@ trunk build --release --dist docs --public-url /prerequisites/
 `docs/` is committed because Pages serves the branch, not a build. After a
 rebuild, commit the changed files in `docs/` along with any source change.
 
-Then check the data and open the page:
+Then check the data:
 
 ```sh
 node validate.mjs
-python3 -m http.server -d docs 8000   # http://localhost:8000/prerequisites/
 ```
+
+The build uses `/prerequisites/` as its base path because that is where GitHub
+Pages serves it. To look at it locally, either serve the folder from a parent
+directory that has a `prerequisites/` folder inside it, or rebuild for local use
+with `--public-url /` and open `docs/index.html` through a local server.
 
 ## Where the tree comes from
 
