@@ -6,8 +6,8 @@
 <title>Prerequisites</title>
 
 <script type="module">
-import init, * as bindings from '/prerequisites-c597378dfc59b6b0.js';
-const wasm = await init({ module_or_path: '/prerequisites-c597378dfc59b6b0_bg.wasm' });
+import init, * as bindings from '/prerequisites-af026085ccbb1ce1.js';
+const wasm = await init({ module_or_path: '/prerequisites-af026085ccbb1ce1_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -16,6 +16,7 @@ window.wasmBindings = bindings;
 dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
+
 <style>
   html, body { margin:0; background:#fff; color:#111; }
   body { font:16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; padding:26px 20px 64px; }
@@ -36,7 +37,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
   .hint { max-width:720px; margin:0 auto 18px; color:#666; font-size:13px; }
   @media (max-width:520px){ body{font-size:17px} }
 </style>
-<link rel="modulepreload" href="/prerequisites-c597378dfc59b6b0.js" crossorigin="anonymous" integrity="sha384-1amzmBTNj55dlPrjv63qUpqZUi97/lXIOY0cQR0zXabYMLG9+7rL1CX2GSgpAdcP"><link rel="preload" href="/prerequisites-c597378dfc59b6b0_bg.wasm" crossorigin="anonymous" integrity="sha384-+Et9Dl9yBzT2Z/LWpxyxWvEybSkPYzlrg2t/E3qoI2ETQ7s6lXE8vK4D41oTVT78" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="/prerequisites-af026085ccbb1ce1.js" crossorigin="anonymous" integrity="sha384-TVjdYvjJ4MQh203D9mfuIXiToRyITQuMzCRoahmbFnjze3JRD8W9OHFlTWBtKnuc"><link rel="preload" href="/prerequisites-af026085ccbb1ce1_bg.wasm" crossorigin="anonymous" integrity="sha384-uG+EczqI5XWhjuu/A4i6Fn6kp0paSZEHYPh4xYuXg9v64q3LUAAMdguTZ0GDnmD9" as="fetch" type="application/wasm"></head>
 <body>
 <noscript>This page is a Rust + WebAssembly app and needs JavaScript and WebAssembly enabled.</noscript>
 </body>
