@@ -100,6 +100,37 @@ for (const domain of index.domains ?? []) {
     console.log(`${domain.id}: ${nodes} nodes, ${edges} edges`);
   }
 }
+// mappings.json: a classification published by someone else hangs on a node of a map a domain loads.
+// Its licence lives in the file it points at, not here.
+const MAP_EDGES = new Set(["detailed_by"]);
+let mappings = 0;
+try {
+  const manifest = JSON.parse(readFileSync(join(root, "mappings.json"), "utf8"));
+  if (!MAP_EDGES.has(manifest.edge)) fail("mappings.json", `edge must be one of ${[...MAP_EDGES].join(", ")}`);
+  const hosts = [];
+  for (const domain of index.domains ?? []) {
+    if (domain.status !== "mapped" || !domain.file) continue;
+    try { hosts.push(JSON.parse(readFileSync(join(root, domain.file), "utf8"))); } catch { /* reported above */ }
+  }
+  for (const map of manifest.mappings ?? []) {
+    mappings += 1;
+    const where = `mappings.json ${JSON.stringify(map?.from)} -> ${JSON.stringify(map?.classification)}`;
+    if (typeof map?.file !== "string" || !map.file) { fail(where, "needs a file"); continue; }
+    let data;
+    try { data = JSON.parse(readFileSync(join(root, map.file), "utf8")); }
+    catch (error) { fail(where, `cannot read ${map.file}: ${error.message}`); continue; }
+    if (!data._licence?.licence) fail(map.file, "a map from another publisher must carry its licence in _licence");
+    const { nodes, edges } = checkMap(map.file, data);
+    if (!data.nodes.some((n) => n.id === map.root)) fail(where, `root "${map.root}" is not a node in ${map.file}`);
+    if (!hosts.some((host) => host.nodes.some((n) => n.id === map.from))) {
+      fail(where, `host node "${map.from}" is not in any map a domain loads`);
+    }
+    console.log(`${map.classification}: ${nodes} nodes, ${edges} edges, licence ${data._licence.licence}`);
+  }
+} catch (error) {
+  if (error.code !== "ENOENT") fail("mappings.json", error.message);
+}
+console.log(`${mappings} mappings from other classifications`);
 console.log(`${index.domains.length} domains, ${mapped} mapped, ${unmapped} not mapped`);
 if (errors.length) {
   console.error("\nFAILED");
