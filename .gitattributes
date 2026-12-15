@@ -5,6 +5,13 @@ isced-f-2013.json linguist-vendored=true
 mappings.json linguist-vendored=true
 sources.json linguist-vendored=true
 index.json linguist-vendored=true
+# Language statistics should describe the program, not its data.
+# These files are data this project ships; excluding them keeps the bar honest.
+maps/*.json linguist-vendored=true
+isced-f-2013.json linguist-vendored=true
+mappings.json linguist-vendored=true
+sources.json linguist-vendored=true
+index.json linguist-vendored=true
 # Build output: trunk writes docs/ from src/ and index.html.
 # Keep the generated files out of the language statistics so the repo reads as Rust.
 docs/** linguist-generated=true
