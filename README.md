@@ -77,7 +77,23 @@ Pages serves it. To look at it locally, either serve the folder from a parent
 directory that has a `prerequisites/` folder inside it, or rebuild for local use
 with `--public-url /` and open `docs/index.html` through a local server.
 
+## Licences
+
+This repository mixes licences, and each file says which one applies to it.
+
+- The project's own work (the Rust code in `src/`, the page template, `validate.mjs`,
+  the README) is MIT, as in `LICENSE`.
+- Every classification taken from someone else keeps its own licence. `sources.json`
+  is the registry: one entry per classification with publisher, licence, link and
+  whether this repository may redistribute it. A classification is imported only
+  when its licence allows it, and its data file carries the licence and the
+  attribution in its own header.
+- Classifications whose licence does not allow redistribution are recorded in
+  `sources.json` as `external_only` and nothing is copied from them. That is why
+  some branches stop at ISCED-F instead of going deeper.
+
 ## Where the tree comes from
+
 
 The domains are the broad fields of **ISCED-F 2013** (UNESCO Institute for
 Statistics, *International Standard Classification of Education: Fields of
@@ -94,3 +110,23 @@ ISCED-F stops at the detailed field, so this tree stops there too. Anything
 deeper has to come from the standard of the field itself (MSC for mathematics,
 ACM CCS for computing, MeSH for medicine), which is a separate step. Nothing is
 invented to fill a gap.
+
+## Sources
+
+The registry in `sources.json` holds the same facts with the evidence for each
+licence. The short version:
+
+| Classification | Publisher | Licence | Status here |
+| --- | --- | --- | --- |
+| ISCED-F 2013 | UNESCO Institute for Statistics | CC BY-SA 3.0 IGO | imported |
+| MSC 2020 | Mathematical Reviews and zbMATH Open | CC BY-NC-SA | imported, non-commercial only |
+| MeSH | U.S. National Library of Medicine | NLM terms, attribution | planned |
+| PhySH | American Physical Society | CC0 1.0 | planned |
+| UNESCO Thesaurus | UNESCO | CC BY-SA 3.0 IGO | planned |
+| ACM CCS 2012 | ACM | permission to republish required | external only |
+| ICD-11 | WHO | CC BY-ND 3.0 IGO (no derivatives) | external only |
+| APA Thesaurus | APA | proprietary | external only |
+| AGRIS | FAO | no licence stated | external only, unverified |
+| JEL | AEA | no licence stated | external only, unverified |
+
+Links for each row are in `sources.json`.
