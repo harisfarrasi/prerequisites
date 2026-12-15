@@ -76,6 +76,13 @@
       "status": "mapped",
       "file": "isced-f-2013.json",
       "root": "10"
+    },
+    {
+      "id": "99",
+      "title": "Field unknown",
+      "status": "mapped",
+      "file": "isced-f-2013.json",
+      "root": "99"
     }
   ]
 }
