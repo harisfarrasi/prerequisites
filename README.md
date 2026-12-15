@@ -1,80 +1,90 @@
 # Prerequisites
 
-A map of what you must know before what. The root is a list of domains; each mapped domain is a graph of nodes,
-and every edge says "you need this first". There is no material here: no explanations, no lessons, no reading
-list. The map is the product.
+A map of what you must know before what. One page, one tree of keywords: click a
+keyword to open the level under it, click again to close it.
 
-The analogy is the manuscript tradition: a *matn* is the base text, a *sharh* explains it, a *hashiyah* glosses
-the explanation. Each layer presupposes the one under it. This repository only records the edges.
+The site is a Rust program compiled to WebAssembly and run in the browser. There
+is no server and no build service: the compiled files live in `docs/` and GitHub
+Pages serves that folder straight from the branch.
 
-## What this is not
+## Why Rust
 
-- Not a curriculum, a course, or a tutorial.
-- Not a summary of any subject. The map tells you what to read first, not what to read.
-- Not a mind map. It is one tree on one page: click a keyword and the next level opens under it, indented. The
-  tree runs from a domain down to the increasingly specific things that depend on it.
-- Not a timeline. Depth is not duration.
+The tree is data, but the page is code: it holds which keywords are open and
+redraws the lines under them. Writing that in Rust means the data model and the
+drawing code are checked by the compiler, and the same source can be read as a
+worked example of a small browser app.
 
-## Where the tree comes from
-
-The domain tree is the official classification, not one written here:
-
-- **Broad fields and narrow fields**: ISCED-F 2013, UNESCO Institute for Statistics, *International Standard
-  Classification of Education: Fields of education and training 2013 (ISCED-F 2013) - detailed field descriptions*
-  (2015), Appendix I "ISCED-F 2013: List of possible codes". Broad field codes (two digits) and narrow field codes
-  (three digits) are taken verbatim; the code is the node id and is not shown on the page.
-- The detailed field level (four digits) is not included yet.
-- Deeper levels for a single domain will come from that domain's own classification: MeSH for medicine, the ACM
-  Computing Classification System for computing, MSC for mathematics. None of those are in the repository yet.
-
-A map declares what its edges mean, so a classification tree is never mixed with prerequisite edges:
-
-```json
-{ "id": "isced-f-2013", "edge": "is_a_subfield_of", "nodes": [ { "id": "011", "title": "Education", "requires": ["01"] } ] }
-```
-
-`edge` is either `is_a_subfield_of` (a classification: every node has exactly one parent) or `prerequisite`
-(what must come before what). `validate.mjs` rejects a map without one, and rejects a subfield node with more than
-one parent.
-
-## What is mapped
-
-Only **software engineering** is filled in. The other domains are listed in `index.json` with
-`"status": "not_mapped"` and carry no file, so the site shows them as "not mapped yet" instead of pretending.
+Framework: **Leptos 0.8** in client-side mode. For a single page with one
+component tree and no router, server functions or data fetching, Leptos needs
+the least machinery; Dioxus brings its own CLI and full-stack runtime, which
+this page never uses.
 
 ## Layout
 
 ```
-index.json                   the domain list: { id, title, status, file? }
-software-engineering.json    one map: { id, title, version, nodes[] }
-                             each node: { id, title, requires[] }
-index.html                   the whole site: one page, one tree, no build step
-validate.mjs                 checks the index and every mapped map
+Cargo.toml          the crate: Leptos, serde, serde_json
+src/main.rs         the whole app (data types, tree flattening, one component)
+index.html          the trunk template: page shell and all styling
+index.json          which domains the page shows, and the root node of each
+isced-f-2013.json   the nodes and the edges between them
+validate.mjs        data check: `node validate.mjs`
+docs/               build output, committed on purpose (see below)
 ```
 
-A node carries exactly three fields. `requires` holds ids of other nodes in the same map. `validate.mjs` fails on
-a fourth field, a dangling id, a self-require, a cycle, a domain listed twice, a domain marked `mapped` without a
-readable file, or a domain marked `not_mapped` that still points at one.
+`src/main.rs` reads the two JSON files at compile time with `include_str!`, so
+the page ships with its data inside the binary and makes no network requests.
 
-## Run it
+### The Rust side
 
+```rust
+struct Node { id: String, title: String, requires: Vec<String> }
+struct Field { id: String, title: String, root: Option<String> }
+struct Index { domains: Vec<Field> }
 ```
-node validate.mjs               # validate index.json and every mapped map
-python3 -m http.server 8000     # then open http://localhost:8000
+
+`Node` mirrors the schema exactly: the official code as `id`, the keyword as
+`title`, and the parents in `requires`. The kind of edge is declared in the data
+file (`"edge": "is_a_subfield_of"`), not in the code, so a prerequisite edge and
+a classification edge can never be confused.
+
+The app turns the flat node list into a parent-to-children map once, then walks
+the open set to produce the visible lines. One signal holds the set of open ids;
+one memo recomputes the lines when it changes; clicking a keyword toggles its id.
+
+## Build it again
+
+Rust and the WebAssembly target are the only requirements; trunk downloads the
+matching wasm-bindgen and wasm-opt for you.
+
+```sh
+rustup target add wasm32-unknown-unknown
+cargo install trunk
+
+trunk build --release --dist docs --public-url /prerequisites/
 ```
 
-`fetch` needs an HTTP origin, so opening `index.html` from the filesystem will not load the JSON.
+`docs/` is committed because Pages serves the branch, not a build. After a
+rebuild, commit the changed files in `docs/` along with any source change.
 
-## Add a domain or fill one in
+Then check the data and open the page:
 
-1. Write `<your-id>.json` with `id`, `title`, `version` and `nodes`.
-2. In `index.json`, add the domain with `"status": "mapped"` and `"file": "<your-id>.json"`, or flip an existing
-   `not_mapped` domain to `mapped` once its file exists.
-3. Run `node validate.mjs`.
-4. Open a pull request. Keep the edges defensible: if you cannot say why B needs A, the edge does not belong.
+```sh
+node validate.mjs
+python3 -m http.server -d docs 8000   # http://localhost:8000/prerequisites/
+```
 
-A child map is a fork: keep the format, replace the seed map with your own subject, and the site still works.
+## Where the tree comes from
 
-## License
+The domains are the broad fields of **ISCED-F 2013** (UNESCO Institute for
+Statistics, *International Standard Classification of Education: Fields of
+Education and Training 2013*, Appendix I, <https://unesdoc.unesco.org/ark:/48223/pf0000235049>).
+Each broad field (12 of them) carries its narrow fields (58) verbatim as codes
+and titles; the codes are the ids and are not shown on the page.
 
-MIT for the code and for the data. See `LICENSE`.
+Every edge in this file is a classification edge: a narrow field *is a subfield
+of* its broad field. That is not the same claim as "you must know this before
+that", which is why the edge kind is part of the file.
+
+What is not here yet: the detailed fields below the narrow level, and the
+deeper levels that need their own official classification (MeSH for medicine,
+ACM CCS for computing, MSC for mathematics). Nothing is invented to fill a gap.
