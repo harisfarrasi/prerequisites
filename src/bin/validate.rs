@@ -73,6 +73,19 @@ fn main() {
         }
     }
 
+    let isced_nodes: Vec<String> = fs::read_to_string("isced-f-2013.json")
+        .ok()
+        .and_then(|text| serde_json::from_str::<serde_json::Value>(&text).ok())
+        .and_then(|data| {
+            data["nodes"].as_array().map(|nodes| {
+                nodes
+                    .iter()
+                    .filter_map(|n| n["id"].as_str().map(str::to_string))
+                    .collect()
+            })
+        })
+        .unwrap_or_default();
+
     let mut mappings = 0;
     if Path::new("mappings.json").exists() {
         let manifest: serde_json::Value = load("mappings.json", &mut errors);
@@ -110,6 +123,44 @@ fn main() {
             println!("{class}: {n} nodes, {e} edges, licence {licence}");
         }
     }
+    // icons: one per node, never the same icon twice, and every icon must exist in the sprite.
+    if Path::new("icons.json").exists() {
+        let icons: serde_json::Value = load("icons.json", &mut errors);
+        let sprite = fs::read_to_string("icons.svg").unwrap_or_default();
+        let mut used: HashMap<String, String> = HashMap::new();
+        let mut missing: Vec<String> = Vec::new();
+        let mut unknown: Vec<String> = Vec::new();
+        let mut mapped_icons = 0usize;
+        for (node_id, value) in icons.as_object().cloned().unwrap_or_default() {
+            let icon = value.as_str().unwrap_or("").to_string();
+            if icon.is_empty() {
+                missing.push(node_id);
+                continue;
+            }
+            if !sprite.contains(&format!("id=\"i-{icon}\"")) {
+                unknown.push(icon.clone());
+            }
+            if let Some(first) = used.insert(icon.clone(), node_id.clone()) {
+                errors.push(format!(
+                    "icons.json: {icon:?} is used by both {first:?} and {node_id:?}"
+                ));
+            }
+            mapped_icons += 1;
+        }
+        for node in &isced_nodes {
+            if !icons.get(node).is_some() {
+                missing.push(node.clone());
+            }
+        }
+        for icon in &unknown {
+            errors.push(format!("icons.json: {icon:?} is not a symbol in icons.svg"));
+        }
+        if !missing.is_empty() {
+            errors.push(format!("icons.json: no icon for {} node(s), first {:?}", missing.len(), missing.first()));
+        }
+        println!("{mapped_icons} icons, {} unique, sprite {} bytes", used.len(), sprite.len());
+    }
+
     println!("{mappings} mappings from other classifications");
     println!("{} domains, {} mapped, {} not mapped", domains.len(), mapped, unmapped);
 
