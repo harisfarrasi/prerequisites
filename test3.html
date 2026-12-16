@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prerequisites</title>
+
+<script type="module">
+import init, * as bindings from '/prerequisites-425419502619bd01.js';
+const wasm = await init({ module_or_path: '/prerequisites-425419502619bd01_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+
+
+
+<style>
+  html, body { margin:0; background:#fff; color:#111; }
+  body { font:16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; padding:26px 20px 64px; }
+  #tree { max-width:720px; margin:0 auto; }
+  .row { margin:0; }
+  .kids { display:grid; grid-template-rows:0fr; transition:grid-template-rows 220ms ease; }
+  .kids > .inner { overflow:hidden; min-height:0; padding-left:18px; border-left:1px solid #e3e3e3; }
+  .kids.open { grid-template-rows:1fr; }
+  @media (prefers-reduced-motion: reduce) { .kids { transition:none; } }
+  .k { appearance:none; -webkit-appearance:none; background:none; border:0; padding:3px 0; margin:0;
+       font:inherit; color:inherit; text-align:left; cursor:pointer; display:flex; align-items:baseline;
+       gap:8px; width:100%; }
+  .k .ic { width:15px; height:15px; flex:none; align-self:center; color:#b0b0b0; }
+  .k.leaf .ic { color:#cfcfcf; }
+  .k:hover { text-decoration:underline; text-underline-offset:2px; }
+  .k.leaf { cursor:default; }
+  .k.leaf:hover { text-decoration:none; }
+  .hint { max-width:720px; margin:0 auto 18px; color:#666; font-size:13px; }
+  #detail { position:sticky; bottom:0; max-width:720px; margin:0 auto; padding:10px 0 14px;
+            background:#fff; border-top:1px solid #e3e3e3; font-size:13px; }
+  #detail.empty { color:#8a8a8a; }
+  #detail .code { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; color:#6b6b6b; font-size:12px; }
+  #detail h2 { font-size:15px; margin:2px 0 4px; }
+  #detail .path { color:#777; margin:0 0 6px; }
+  #detail .def { margin:0 0 6px; max-height:5.6em; overflow:auto; }
+  #detail .meta { color:#555; margin:0 0 2px; }
+  @media (max-width:520px){ body{font-size:17px} }
+</style>
+<link rel="modulepreload" href="/prerequisites-425419502619bd01.js" crossorigin="anonymous" integrity="sha384-gsteW3wiPKA2TsXA0RhGKobE0bzqi/CIsFAjQwOa7A+JG1VWS6XMRHaIxMzycyjP"><link rel="preload" href="/prerequisites-425419502619bd01_bg.wasm" crossorigin="anonymous" integrity="sha384-K0br7rf9WgHTbTFd0QwxPW2zy9/wY9bvydXJchzOSmX7GgbhkQiM2oCP8S0qfMq/" as="fetch" type="application/wasm"></head>
+<body>
+<noscript>This page is a Rust + WebAssembly app and needs JavaScript and WebAssembly enabled.</noscript>
+</body>
+</html>
