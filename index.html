@@ -6,8 +6,8 @@
 <title>Prerequisites</title>
 
 <script type="module">
-import init, * as bindings from '/prerequisites-52cad5d28ee1bf9e.js';
-const wasm = await init({ module_or_path: '/prerequisites-52cad5d28ee1bf9e_bg.wasm' });
+import init, * as bindings from '/prerequisites-da57e2dc0a1b9d8a.js';
+const wasm = await init({ module_or_path: '/prerequisites-da57e2dc0a1b9d8a_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -40,7 +40,8 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
   .kids { display:grid; grid-template-rows:0fr; transition:grid-template-rows 220ms ease; }
   .kids > .inner { overflow:clip; min-height:0; padding-left:18px; border-left:1px solid #e3e3e3; }
   .kids.open { grid-template-rows:1fr; }
-  .more { position:sticky; bottom:0; font-size:12px; color:#6b6b6b;
+  .badge { font-size:11px; color:#6b6b6b; margin-left:8px; }
+  .more { font-size:12px; color:#6b6b6b;
           background:#fff; padding:6px 0 6px 22px; border-top:1px solid #eee; }
   @media (prefers-reduced-motion: reduce) { .kids { transition:none; } }
   .k { appearance:none; -webkit-appearance:none; background:none; border:0; padding:3px 0; margin:0;
@@ -62,7 +63,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
   #detail .meta { color:#555; margin:0 0 2px; }
   @media (max-width:520px){ body{font-size:17px} }
 </style>
-<link rel="modulepreload" href="/prerequisites-52cad5d28ee1bf9e.js" crossorigin="anonymous" integrity="sha384-wbKbKTMBSnOrI7FTSc6RpAUxIqEp1kpadG+N+62f9sUG6xNgGEEqBtoG3yIhL98I"><link rel="preload" href="/prerequisites-52cad5d28ee1bf9e_bg.wasm" crossorigin="anonymous" integrity="sha384-wjrfXD4HX20bckvQZWNvDoRf5ZmhVhmEXdybNBgICn6kctwF0ENYIP3H5zMzhQsm" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="/prerequisites-da57e2dc0a1b9d8a.js" crossorigin="anonymous" integrity="sha384-wbKbKTMBSnOrI7FTSc6RpAUxIqEp1kpadG+N+62f9sUG6xNgGEEqBtoG3yIhL98I"><link rel="preload" href="/prerequisites-da57e2dc0a1b9d8a_bg.wasm" crossorigin="anonymous" integrity="sha384-RQ5yZEbNLIeinhXBYHfDDR0ALJvl236p5YeYqKqxr4zjEwZCI/KcGMdsw2fDKvE1" as="fetch" type="application/wasm"></head>
 <body>
 <noscript>This page is a Rust + WebAssembly app and needs JavaScript and WebAssembly enabled.</noscript>
 </body>
