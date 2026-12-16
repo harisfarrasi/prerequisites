@@ -6,8 +6,8 @@
 <title>Prerequisites</title>
 
 <script type="module">
-import init, * as bindings from '/prerequisites-2f7d595f9a2d9cfa.js';
-const wasm = await init({ module_or_path: '/prerequisites-2f7d595f9a2d9cfa_bg.wasm' });
+import init, * as bindings from '/prerequisites-71b92d3e14a63082.js';
+const wasm = await init({ module_or_path: '/prerequisites-71b92d3e14a63082_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -16,6 +16,7 @@ window.wasmBindings = bindings;
 dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
+
 
 
 
@@ -50,7 +51,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
   #detail .meta { color:#555; margin:0 0 2px; }
   @media (max-width:520px){ body{font-size:17px} }
 </style>
-<link rel="modulepreload" href="/prerequisites-2f7d595f9a2d9cfa.js" crossorigin="anonymous" integrity="sha384-gsteW3wiPKA2TsXA0RhGKobE0bzqi/CIsFAjQwOa7A+JG1VWS6XMRHaIxMzycyjP"><link rel="preload" href="/prerequisites-2f7d595f9a2d9cfa_bg.wasm" crossorigin="anonymous" integrity="sha384-oToZKoN3TokDSF1xeOsjRhEjICMTlTfn1Pk1/tbLut3uDkGf/NVvWu1ZClgYGK8t" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="/prerequisites-71b92d3e14a63082.js" crossorigin="anonymous" integrity="sha384-gsteW3wiPKA2TsXA0RhGKobE0bzqi/CIsFAjQwOa7A+JG1VWS6XMRHaIxMzycyjP"><link rel="preload" href="/prerequisites-71b92d3e14a63082_bg.wasm" crossorigin="anonymous" integrity="sha384-VayP2h4IPrOmwEjo42PPq8NPHp7h7qjeEPo9PJP84DmCvBBv24a8sVOx/AuXRo6B" as="fetch" type="application/wasm"></head>
 <body>
 <noscript>This page is a Rust + WebAssembly app and needs JavaScript and WebAssembly enabled.</noscript>
 </body>
