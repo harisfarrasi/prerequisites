@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prerequisites</title>
+<title>Prerequisites â keyword tree for research fields</title>
 
 <script type="module">
-import init, * as bindings from '/prerequisites-153b29307f4f4e72.js';
-const wasm = await init({ module_or_path: '/prerequisites-153b29307f4f4e72_bg.wasm' });
+import init, * as bindings from '/prerequisites-c079120378c24a5c.js';
+const wasm = await init({ module_or_path: '/prerequisites-c079120378c24a5c_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -34,36 +34,46 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 <style>
   html, body { margin:0; background:#fff; color:#111; }
-  body { font:16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; padding:26px 20px 64px; }
+  body { font:16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; padding:26px 20px 170px; }
   #tree { max-width:720px; margin:0 auto; }
   .row { margin:0; }
   .kids { display:grid; grid-template-rows:0fr; transition:grid-template-rows 220ms ease; }
   .kids > .inner { overflow:clip; min-height:0; padding-left:18px; border-left:1px solid #e3e3e3; }
   .kids.open { grid-template-rows:1fr; }
-  .badge { font-size:11px; color:#6b6b6b; margin-left:8px; }
+  .badge { display:block; font-size:11px; color:#5f5f5f; padding:0 0 2px 23px; }
   .more { font-size:12px; color:#6b6b6b;
           background:#fff; padding:6px 0 6px 22px; border-top:1px solid #eee; }
   @media (prefers-reduced-motion: reduce) { .kids { transition:none; } }
   .k { appearance:none; -webkit-appearance:none; background:none; border:0; padding:3px 0; margin:0;
        font:inherit; color:inherit; text-align:left; cursor:pointer; display:flex; align-items:baseline;
        gap:8px; width:100%; }
-  .k .ic { width:15px; height:15px; flex:none; align-self:center; color:#b0b0b0; }
-  .k.leaf .ic { color:#cfcfcf; }
+  .k .ic { width:15px; min-width:15px; height:15px; flex:none; align-self:center; color:#767676; display:block; }
+  .k.leaf .ic { color:#767676; }
   .k:hover { text-decoration:underline; text-underline-offset:2px; }
   .k.leaf { cursor:default; }
   .k.leaf:hover { text-decoration:none; }
-  .hint { max-width:720px; margin:0 auto 18px; color:#666; font-size:13px; }
-  #detail { position:sticky; bottom:0; max-width:720px; margin:0 auto; padding:10px 0 14px;
-            background:#fff; border-top:1px solid #e3e3e3; font-size:13px; }
-  #detail.empty { color:#8a8a8a; }
+  .hint { max-width:720px; margin:0 auto 18px; color:#5a5a5a; font-size:13px; }
+  #detail { position:fixed; left:0; right:0; bottom:0; z-index:20; background:#fff;
+            border-top:1px solid #d8d8d8; box-shadow:0 -2px 10px rgba(0,0,0,.07); font-size:13px; }
+  #detail > .inner { max-width:720px; margin:0 auto; padding:10px 20px 14px; }
+  #detail.empty { color:#5f5f5f; }
   #detail .code { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; color:#6b6b6b; font-size:12px; }
   #detail h2 { font-size:15px; margin:2px 0 4px; }
-  #detail .path { color:#777; margin:0 0 6px; }
+  #detail .path { color:#5f5f5f; margin:0 0 6px; }
   #detail .def { margin:0 0 6px; max-height:5.6em; overflow:auto; }
   #detail .meta { color:#555; margin:0 0 2px; }
-  @media (max-width:520px){ body{font-size:17px} }
+  #search { max-width:720px; margin:0 auto 16px; }
+  #search input { width:100%; box-sizing:border-box; font:inherit; padding:9px 11px;
+                  border:1px solid #c9c9c9; border-radius:8px; color:#111; background:#fff; }
+  #search input:focus { outline:2px solid #111; outline-offset:1px; }
+  .results { max-width:720px; margin:0 auto; }
+  @media (max-width:700px){
+    body { font-size:17px; padding-bottom:200px; }
+    .k { min-height:44px; padding:9px 0; }
+    #detail > .inner { padding:10px 16px 12px; }
+  }
 </style>
-<link rel="modulepreload" href="/prerequisites-153b29307f4f4e72.js" crossorigin="anonymous" integrity="sha384-wbKbKTMBSnOrI7FTSc6RpAUxIqEp1kpadG+N+62f9sUG6xNgGEEqBtoG3yIhL98I"><link rel="preload" href="/prerequisites-153b29307f4f4e72_bg.wasm" crossorigin="anonymous" integrity="sha384-Jdc/NesUDGEEeckhmUPN/5qxt8GZ7b5YzdbunEM5jE7LCotBbQHIbbpLzzeilogc" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="/prerequisites-c079120378c24a5c.js" crossorigin="anonymous" integrity="sha384-CFiPNEPCYn7C+9A8Ia2s4ipUuIQdLag2x1P+55j8kRxj1tAZlEMi/Rmk8cw40Gxb"><link rel="preload" href="/prerequisites-c079120378c24a5c_bg.wasm" crossorigin="anonymous" integrity="sha384-8L8EwQDFrLUKsd2oVWmS45GFOHGwf5pce668idNPoVkD2V8V+dndKB5ouP57+AaS" as="fetch" type="application/wasm"></head>
 <body>
 <noscript>This page is a Rust + WebAssembly app and needs JavaScript and WebAssembly enabled.</noscript>
 </body>
