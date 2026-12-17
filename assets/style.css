@@ -1,29 +1,77 @@
 
 * { box-sizing: border-box; }
 html, body { margin:0; background:#fff; color:#222; }
-body { font:17px/1.6 Georgia, "Times New Roman", serif; padding:40px 22px 100px; }
-main { max-width:680px; margin:0 auto; }
+body { font:17px/1.65 Georgia, "Times New Roman", serif; padding:34px 22px 120px; }
 a { color:#0645ad; text-decoration:none; }
 a:hover { text-decoration:underline; }
-.back { display:block; margin:0 0 26px; font-size:15px; }
-h1 { font-size:30px; line-height:1.25; font-weight:normal; margin:0 0 22px; }
-input[type=search] { width:100%; font:inherit; font-size:16px; padding:9px 11px; margin:0 0 26px;
-  border:1px solid #c9c9c9; border-radius:2px; background:#fff; color:#222; }
+.wrap { max-width:928px; margin:0 auto; }
+header { padding:0; margin:0 0 26px; }
+.back { display:inline-block; margin:0 0 24px; font-size:15px; }
+h1 { font-size:29px; line-height:1.25; font-weight:normal; margin:0 0 20px; }
+input[type=search] { width:100%; max-width:680px; font:inherit; font-size:16px;
+  padding:9px 11px; margin:0 0 34px; border:1px solid #c9c9c9; border-radius:2px;
+  background:#fff; color:#222; }
 input[type=search]:focus { outline:2px solid #0645ad; outline-offset:1px; }
-details { margin:0; }
-details > summary { cursor:pointer; padding:2px 0; }
-details > summary::-webkit-details-marker { color:#999; }
-.d { margin:0 0 12px; }
-.d > summary { font-size:19px; padding:6px 0; }
-.d details { padding-left:18px; }
-.g > summary { font-size:16px; padding:5px 0; }
-.g details { padding-left:18px; }
-.t > summary { font-size:16px; padding:3px 0; }
-.t details { padding-left:18px; }
+.layout { display:grid; grid-template-columns:200px minmax(0,680px); gap:48px; align-items:start; }
+nav.rail { position:sticky; top:28px; }
+nav.rail ul { list-style:none; margin:0; padding:0; }
+nav.rail li { margin:0 0 9px; }
+nav.rail a { font-size:16px; }
+section.d { display:none; }
+body:not(.picked):not(.searching) .pane section.d:first-of-type { display:block; }
+body.picked section.d.on { display:block; }
+nav.rail a.on { color:#222; font-weight:bold; }
+section.d h2 { font-size:25px; font-weight:normal; line-height:1.3; margin:0 0 26px; }
+section.d h3 { font-size:17px; font-weight:bold; margin:34px 0 12px; }
+section.d h3:first-of-type { margin-top:0; }
+details.t { margin:0 0 6px; }
+details.t > summary { cursor:pointer; padding:7px 0; font-size:17px; }
+details.t > summary::-webkit-details-marker { color:#bbb; }
+details.t details.t { margin-left:20px; }
 .body { padding:2px 0 12px; }
 .def { margin:0 0 8px; }
 .meta { color:#666; font-size:14px; margin:0 0 8px; }
-.row { margin:0 0 4px; font-size:15px; }
+.row { margin:0 0 5px; font-size:15px; }
 .lbl { color:#666; }
 .debate { color:#666; font-size:14px; }
 .hide { display:none; }
+body.searching section.d.on { display:block; }
+body.searching section.d.on h2 { margin-bottom:20px; }
+@media (max-width: 860px) {
+  header { padding:0; margin:0 0 22px; }
+  .layout { display:block; }
+  nav.rail { position:static; margin:0 0 26px; }
+  nav.rail ul { display:flex; gap:20px; overflow-x:auto; padding-bottom:6px; }
+  nav.rail li { margin:0; flex:0 0 auto; }
+  section.d h2 { margin-bottom:18px; }
+}
+
+#a-math:target ~ section#math { display:block; }
+#a-phys:target ~ section#phys { display:block; }
+#a-chem:target ~ section#chem { display:block; }
+#a-bio:target ~ section#bio { display:block; }
+#a-cs:target ~ section#cs { display:block; }
+#a-econ:target ~ section#econ { display:block; }
+#a-psych:target ~ section#psych { display:block; }
+#a-phil:target ~ section#phil { display:block; }
+#a-ling:target ~ section#ling { display:block; }
+#a-earth:target ~ section#earth { display:block; }
+#a-geog:target ~ section#geog { display:block; }
+#a-eng:target ~ section#eng { display:block; }
+#a-med:target ~ section#med { display:block; }
+#a-health:target ~ section#health { display:block; }
+#a-law:target ~ section#law { display:block; }
+#a-biz:target ~ section#biz { display:block; }
+#a-soc:target ~ section#soc { display:block; }
+#a-pol:target ~ section#pol { display:block; }
+#a-anth:target ~ section#anth { display:block; }
+#a-hist:target ~ section#hist { display:block; }
+#a-lit:target ~ section#lit { display:block; }
+#a-comm:target ~ section#comm { display:block; }
+#a-art:target ~ section#art { display:block; }
+#a-rel:target ~ section#rel { display:block; }
+#a-edu:target ~ section#edu { display:block; }
+#a-agri:target ~ section#agri { display:block; }
+#a-info:target ~ section#info { display:block; }
+#a-sport:target ~ section#sport { display:block; }
+#a-sw:target ~ section#sw { display:block; }
