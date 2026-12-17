@@ -1,25 +1,29 @@
 
 * { box-sizing: border-box; }
 html, body { margin:0; background:#fff; color:#222; }
-body { font:17px/1.65 Georgia, "Times New Roman", serif; padding:40px 22px 90px; }
+body { font:17px/1.6 Georgia, "Times New Roman", serif; padding:40px 22px 100px; }
 main { max-width:680px; margin:0 auto; }
 a { color:#0645ad; text-decoration:none; }
 a:hover { text-decoration:underline; }
-.back { display:block; margin:0 0 30px; font-size:15px; }
-h1 { font-size:30px; line-height:1.25; font-weight:normal; margin:0 0 12px; }
-h2 { font-size:19px; font-weight:normal; margin:36px 0 10px; padding-bottom:5px;
-     border-bottom:1px solid #e6e6e6; }
-p { margin:0 0 14px; }
-.lede { color:#444; }
-.meta { color:#666; font-size:15px; margin:0 0 20px; }
-ul { list-style:none; margin:0; padding:0; }
-li { margin:0 0 8px; }
-.small { color:#666; font-size:14px; }
-.crumb { font-size:15px; color:#666; margin:0 0 18px; }
-.crumb a { color:#0645ad; }
-input[type=search] { width:100%; font:inherit; font-size:16px; padding:9px 11px;
+.back { display:block; margin:0 0 26px; font-size:15px; }
+h1 { font-size:30px; line-height:1.25; font-weight:normal; margin:0 0 22px; }
+input[type=search] { width:100%; font:inherit; font-size:16px; padding:9px 11px; margin:0 0 26px;
   border:1px solid #c9c9c9; border-radius:2px; background:#fff; color:#222; }
 input[type=search]:focus { outline:2px solid #0645ad; outline-offset:1px; }
-#hits { margin:14px 0 0; }
-.note { color:#666; font-size:14px; }
-footer { max-width:680px; margin:56px auto 0; color:#777; font-size:14px; }
+details { margin:0; }
+details > summary { cursor:pointer; padding:2px 0; }
+details > summary::-webkit-details-marker { color:#999; }
+.d { margin:0 0 12px; }
+.d > summary { font-size:19px; padding:6px 0; }
+.d details { padding-left:18px; }
+.g > summary { font-size:16px; padding:5px 0; }
+.g details { padding-left:18px; }
+.t > summary { font-size:16px; padding:3px 0; }
+.t details { padding-left:18px; }
+.body { padding:2px 0 12px; }
+.def { margin:0 0 8px; }
+.meta { color:#666; font-size:14px; margin:0 0 8px; }
+.row { margin:0 0 4px; font-size:15px; }
+.lbl { color:#666; }
+.debate { color:#666; font-size:14px; }
+.hide { display:none; }
