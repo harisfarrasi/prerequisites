@@ -3,80 +3,138 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prerequisites: keyword tree for research fields</title>
+<title>What you must know before what</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<a class="back" href="https://harisfarrasi.tech">&#8592; home</a>
+<h1>What you must know before what</h1>
+<p class="lede">A prerequisite map, not a list of subjects. 2,598 things you can actually learn, each saying what has to come before it. 3,605 prerequisite links across 29 disciplines.</p>
+<p class="small">Search, or start from a discipline below.</p>
+<input id="q" type="search" placeholder="Search a topic, such as derivative" aria-label="Search topics" autocomplete="off">
+<ul id="hits"></ul>
+<h2><a href="n/math.html">Mathematics</a> <span class="small">449 topics</span></h2>
+<p class="small">The study of number, quantity, shape, pattern and change, built from counting up to proof.</p>
+<ul><li><a href="n/math.arith.html">Number and arithmetic</a> <span class="small">29 topics</span></li><li><a href="n/math.alg.html">Algebra</a> <span class="small">21 topics</span></li><li><a href="n/math.geo.html">Geometry</a> <span class="small">23 topics</span></li><li><a href="n/math.trig.html">Trigonometry</a> <span class="small">12 topics</span></li><li><a href="n/math.calc.html">Calculus</a> <span class="small">27 topics</span></li><li><a href="n/math.linalg.html">Linear algebra</a> <span class="small">17 topics</span></li><li><a href="n/math.prob.html">Probability</a> <span class="small">18 topics</span></li><li><a href="n/math.stat.html">Statistics</a> <span class="small">24 topics</span></li><li><a href="n/math.disc.html">Discrete mathematics</a> <span class="small">16 topics</span></li><li><a href="n/math.logic.html">Logic and foundations</a> <span class="small">13 topics</span></li><li><a href="n/math.nt.html">Number theory</a> <span class="small">15 topics</span></li><li><a href="n/math.analysis.html">Analysis</a> <span class="small">22 topics</span></li><li><a href="n/math.algstruct.html">Abstract algebra</a> <span class="small">16 topics</span></li><li><a href="n/math.opt.html">Optimisation</a> <span class="small">8 topics</span></li></ul>
+<h2><a href="n/phys.html">Physics</a> <span class="small">159 topics</span></h2>
+<p class="small">The study of matter, motion, energy and the laws that hold across every scale.</p>
+<ul><li><a href="n/phys.mech.html">Mechanics</a> <span class="small">23 topics</span></li><li><a href="n/phys.waves.html">Oscillations, waves and optics</a> <span class="small">12 topics</span></li><li><a href="n/phys.thermo.html">Thermodynamics and statistical mechanics</a> <span class="small">10 topics</span></li><li><a href="n/phys.em.html">Electricity and magnetism</a> <span class="small">14 topics</span></li><li><a href="n/phys.modern.html">Relativity and quantum physics</a> <span class="small">15 topics</span></li></ul>
+<h2><a href="n/chem.html">Chemistry</a> <span class="small">157 topics</span></h2>
+<p class="small">The study of matter: what substances are made of, how they bond, react and change.</p>
+<ul><li><a href="n/chem.atomic.html">Atomic structure and bonding</a> <span class="small">13 topics</span></li><li><a href="n/chem.quant.html">Quantity, solutions and reactions</a> <span class="small">12 topics</span></li><li><a href="n/chem.thermo.html">Energy, kinetics and equilibrium</a> <span class="small">9 topics</span></li><li><a href="n/chem.organic.html">Organic chemistry</a> <span class="small">11 topics</span></li><li><a href="n/chem.inorganic.html">Inorganic and solid-state chemistry</a> <span class="small">5 topics</span></li><li><a href="n/chem.analytical.html">Analytical chemistry</a> <span class="small">9 topics</span></li><li><a href="n/chem.biochem.html">Biochemistry</a> <span class="small">6 topics</span></li></ul>
+<h2><a href="n/bio.html">Biology</a> <span class="small">123 topics</span></h2>
+<p class="small">The study of living things: their molecules, cells, inheritance, evolution and ecosystems.</p>
+<ul><li><a href="n/bio.cell.html">Cell biology</a> <span class="small">13 topics</span></li><li><a href="n/bio.genetics.html">Genetics and molecular biology</a> <span class="small">13 topics</span></li><li><a href="n/bio.evolution.html">Evolution and diversity</a> <span class="small">8 topics</span></li><li><a href="n/bio.organism.html">Organisms and physiology</a> <span class="small">25 topics</span></li><li><a href="n/bio.ecology.html">Ecology and behaviour</a> <span class="small">7 topics</span></li></ul>
+<h2><a href="n/cs.html">Computer science</a> <span class="small">158 topics</span></h2>
+<p class="small">The study of computation: how information is represented, processed and reasoned about.</p>
+<ul><li><a href="n/cs.prog.html">Programming and data structures</a> <span class="small">14 topics</span></li><li><a href="n/cs.algo.html">Algorithms</a> <span class="small">12 topics</span></li><li><a href="n/cs.theory.html">Theory of computation</a> <span class="small">9 topics</span></li><li><a href="n/cs.systems.html">Systems</a> <span class="small">13 topics</span></li><li><a href="n/cs.data.html">Data, AI and machine learning</a> <span class="small">13 topics</span></li><li><a href="n/cs.software.html">Software engineering and interaction</a> <span class="small">8 topics</span></li></ul>
+<h2><a href="n/econ.html">Economics</a> <span class="small">115 topics</span></h2>
+<p class="small">The study of how people, firms and governments choose under scarcity, and what those choices add up to.</p>
+<ul><li><a href="n/econ.micro.html">Microeconomics</a> <span class="small">14 topics</span></li><li><a href="n/econ.macro.html">Macroeconomics</a> <span class="small">18 topics</span></li><li><a href="n/econ.metrics.html">Econometrics</a> <span class="small">5 topics</span></li><li><a href="n/econ.finance.html">Finance</a> <span class="small">7 topics</span></li><li><a href="n/econ.game.html">Game theory</a> <span class="small">4 topics</span></li></ul>
+<h2><a href="n/psych.html">Psychology</a> <span class="small">78 topics</span></h2>
+<p class="small">The study of mind and behaviour, from neurons to groups, using experiment and measurement.</p>
+<ul><li><a href="n/psych.methods.html">Methods and measurement</a> <span class="small">7 topics</span></li><li><a href="n/psych.bio.html">Biological psychology</a> <span class="small">6 topics</span></li><li><a href="n/psych.cognitive.html">Cognitive psychology</a> <span class="small">8 topics</span></li><li><a href="n/psych.dev.html">Developmental psychology</a> <span class="small">4 topics</span></li><li><a href="n/psych.social.html">Social psychology</a> <span class="small">6 topics</span></li><li><a href="n/psych.clinical.html">Clinical psychology</a> <span class="small">5 topics</span></li></ul>
+<h2><a href="n/phil.html">Philosophy</a> <span class="small">71 topics</span></h2>
+<p class="small">The study of the most general questions: what exists, what we can know, how to act and what follows from what.</p>
+<ul><li><a href="n/phil.logic.html">Logic and argument</a> <span class="small">4 topics</span></li><li><a href="n/phil.meta.html">Metaphysics</a> <span class="small">7 topics</span></li><li><a href="n/phil.epi.html">Epistemology</a> <span class="small">6 topics</span></li><li><a href="n/phil.ethics.html">Ethics and political philosophy</a> <span class="small">7 topics</span></li><li><a href="n/phil.lang.html">Language, mind and science</a> <span class="small">5 topics</span></li><li><a href="n/phil.history.html">History of philosophy</a> <span class="small">6 topics</span></li></ul>
+<h2><a href="n/ling.html">Linguistics</a> <span class="small">51 topics</span></h2>
+<p class="small">The scientific study of language: its sounds, structures, meanings and use.</p>
+<ul><li><a href="n/ling.core.html">The core of language</a> <span class="small">8 topics</span></li><li><a href="n/ling.usage.html">Language in use and in history</a> <span class="small">4 topics</span></li><li><a href="n/ling.applied.html">Applied linguistics</a> <span class="small">5 topics</span></li></ul>
+<h2><a href="n/earth.html">Earth and space science</a> <span class="small">96 topics</span></h2>
+<p class="small">The study of the Earth system and the universe it sits in, from minerals to cosmology.</p>
+<ul><li><a href="n/earth.solid.html">Solid Earth</a> <span class="small">12 topics</span></li><li><a href="n/earth.surface.html">Surface processes</a> <span class="small">10 topics</span></li><li><a href="n/earth.atmos.html">Atmosphere and climate</a> <span class="small">8 topics</span></li><li><a href="n/earth.ocean.html">Oceans</a> <span class="small">4 topics</span></li><li><a href="n/earth.space.html">Astronomy</a> <span class="small">11 topics</span></li></ul>
+<h2><a href="n/geog.html">Geography</a> <span class="small">55 topics</span></h2>
+<p class="small">The study of places: how the physical environment and human activity shape each other across space.</p>
+<ul><li><a href="n/geog.physical.html">Physical geography</a> <span class="small">5 topics</span></li><li><a href="n/geog.human.html">Human geography</a> <span class="small">17 topics</span></li><li><a href="n/geog.techniques.html">Geographical techniques</a> <span class="small">7 topics</span></li></ul>
+<h2><a href="n/eng.html">Engineering</a> <span class="small">116 topics</span></h2>
+<p class="small">The design of things that work: structures, machines, circuits, processes and materials, under real constraints.</p>
+<ul><li><a href="n/eng.mech.html">Mechanical engineering</a> <span class="small">10 topics</span></li><li><a href="n/eng.elec.html">Electrical engineering</a> <span class="small">8 topics</span></li><li><a href="n/eng.civil.html">Civil engineering</a> <span class="small">6 topics</span></li><li><a href="n/eng.chem.html">Chemical engineering</a> <span class="small">5 topics</span></li><li><a href="n/eng.materials.html">Materials science</a> <span class="small">8 topics</span></li><li><a href="n/eng.industrial.html">Industrial and systems engineering</a> <span class="small">10 topics</span></li><li><a href="n/eng.aero.html">Aerospace engineering</a> <span class="small">7 topics</span></li></ul>
+<h2><a href="n/med.html">Medicine</a> <span class="small">114 topics</span></h2>
+<p class="small">The study of health and disease: how the body works, how it fails, and how to diagnose and treat it.</p>
+<ul><li><a href="n/med.basic.html">Basic medical sciences</a> <span class="small">10 topics</span></li><li><a href="n/med.pharm.html">Pharmacology</a> <span class="small">7 topics</span></li><li><a href="n/med.clinical.html">Clinical medicine</a> <span class="small">21 topics</span></li><li><a href="n/med.public.html">Public health</a> <span class="small">6 topics</span></li></ul>
+<h2><a href="n/health.html">Health professions</a> <span class="small">48 topics</span></h2>
+<p class="small">The clinical disciplines that deliver care alongside medicine: nursing, pharmacy, therapy, dentistry and veterinary practice.</p>
+<ul><li><a href="n/health.nursing.html">Nursing</a> <span class="small">7 topics</span></li><li><a href="n/health.pharmacy.html">Pharmacy</a> <span class="small">5 topics</span></li><li><a href="n/health.therapy.html">Rehabilitation and therapy</a> <span class="small">5 topics</span></li><li><a href="n/health.dental.html">Dentistry</a> <span class="small">5 topics</span></li><li><a href="n/health.veterinary.html">Veterinary science</a> <span class="small">5 topics</span></li></ul>
+<h2><a href="n/law.html">Law</a> <span class="small">70 topics</span></h2>
+<p class="small">The rules a society enforces, the reasoning behind them, and the institutions that apply them.</p>
+<ul><li><a href="n/law.foundations.html">Legal foundations</a> <span class="small">5 topics</span></li><li><a href="n/law.public.html">Public law</a> <span class="small">7 topics</span></li><li><a href="n/law.private.html">Private law</a> <span class="small">14 topics</span></li><li><a href="n/law.international.html">International and comparative law</a> <span class="small">6 topics</span></li></ul>
+<h2><a href="n/biz.html">Business and management</a> <span class="small">78 topics</span></h2>
+<p class="small">How organisations are financed, run, sold for and grown.</p>
+<ul><li><a href="n/biz.foundations.html">Foundations of business</a> <span class="small">5 topics</span></li><li><a href="n/biz.accounting.html">Accounting</a> <span class="small">4 topics</span></li><li><a href="n/biz.finance.html">Business finance</a> <span class="small">6 topics</span></li><li><a href="n/biz.marketing.html">Marketing</a> <span class="small">9 topics</span></li><li><a href="n/biz.operations.html">Operations and supply chain</a> <span class="small">8 topics</span></li><li><a href="n/biz.strategy.html">Strategy and entrepreneurship</a> <span class="small">15 topics</span></li></ul>
+<h2><a href="n/soc.html">Sociology</a> <span class="small">50 topics</span></h2>
+<p class="small">The study of society: how social structures, institutions and interactions shape people&#x27;s lives.</p>
+<ul><li><a href="n/soc.theory.html">Theory and methods</a> <span class="small">5 topics</span></li><li><a href="n/soc.structure.html">Social structure and institutions</a> <span class="small">7 topics</span></li><li><a href="n/soc.change.html">Social change and problems</a> <span class="small">9 topics</span></li></ul>
+<h2><a href="n/pol.html">Political science</a> <span class="small">59 topics</span></h2>
+<p class="small">The study of power, government and collective decisions: who gets what, when and how.</p>
+<ul><li><a href="n/pol.theory.html">Political theory</a> <span class="small">4 topics</span></li><li><a href="n/pol.institutions.html">Institutions and systems</a> <span class="small">10 topics</span></li><li><a href="n/pol.ir.html">International relations</a> <span class="small">6 topics</span></li><li><a href="n/pol.policy.html">Public policy and method</a> <span class="small">6 topics</span></li></ul>
+<h2><a href="n/anth.html">Anthropology</a> <span class="small">54 topics</span></h2>
+<p class="small">The study of human diversity: culture, language, biology and the deep human past.</p>
+<ul><li><a href="n/anth.cultural.html">Cultural anthropology</a> <span class="small">14 topics</span></li><li><a href="n/anth.archaeology.html">Archaeology</a> <span class="small">7 topics</span></li><li><a href="n/anth.biological.html">Biological anthropology</a> <span class="small">7 topics</span></li></ul>
+<h2><a href="n/hist.html">History</a> <span class="small">56 topics</span></h2>
+<p class="small">The study of the human past from evidence, and of how the past is argued about.</p>
+<ul><li><a href="n/hist.methods.html">Historical method</a> <span class="small">6 topics</span></li><li><a href="n/hist.periods.html">World history</a> <span class="small">5 topics</span></li><li><a href="n/hist.themes.html">Thematic history</a> <span class="small">8 topics</span></li></ul>
+<h2><a href="n/lit.html">Literature</a> <span class="small">68 topics</span></h2>
+<p class="small">The study of written works as art: how they are made, what they mean and why they last.</p>
+<ul><li><a href="n/lit.theory.html">Literary theory</a> <span class="small">13 topics</span></li><li><a href="n/lit.genres.html">Genres and form</a> <span class="small">6 topics</span></li><li><a href="n/lit.periods.html">Literary history</a> <span class="small">10 topics</span></li><li><a href="n/lit.practice.html">Reading and writing practice</a> <span class="small">7 topics</span></li></ul>
+<h2><a href="n/comm.html">Communication and media</a> <span class="small">56 topics</span></h2>
+<p class="small">How people and institutions produce, distribute and interpret messages.</p>
+<ul><li><a href="n/comm.theory.html">Communication theory</a> <span class="small">11 topics</span></li><li><a href="n/comm.practice.html">Professional practice</a> <span class="small">7 topics</span></li><li><a href="n/comm.media.html">Media, technology and law</a> <span class="small">8 topics</span></li></ul>
+<h2><a href="n/art.html">Art, design and music</a> <span class="small">78 topics</span></h2>
+<p class="small">The making and reading of images, objects, buildings and organised sound.</p>
+<ul><li><a href="n/art.visual.html">Art history and visual culture</a> <span class="small">7 topics</span></li><li><a href="n/art.design.html">Design and architecture</a> <span class="small">4 topics</span></li><li><a href="n/art.music.html">Music theory and practice</a> <span class="small">9 topics</span></li></ul>
+<h2><a href="n/rel.html">Religious studies</a> <span class="small">41 topics</span></h2>
+<p class="small">The academic study of religions: their texts, practices, histories and place in public life.</p>
+<ul><li><a href="n/rel.approaches.html">Approaches and methods</a> <span class="small">8 topics</span></li><li><a href="n/rel.traditions.html">Religious traditions</a> <span class="small">22 topics</span></li><li><a href="n/rel.themes.html">Themes and public life</a> <span class="small">6 topics</span></li></ul>
+<h2><a href="n/edu.html">Education</a> <span class="small">51 topics</span></h2>
+<p class="small">How people learn and how teaching, curricula and schools are designed to help them.</p>
+<ul><li><a href="n/edu.foundations.html">Foundations of education</a> <span class="small">5 topics</span></li><li><a href="n/edu.teaching.html">Teaching and learning</a> <span class="small">13 topics</span></li><li><a href="n/edu.systems.html">Assessment, policy and systems</a> <span class="small">5 topics</span></li></ul>
+<h2><a href="n/agri.html">Agriculture and environmental science</a> <span class="small">37 topics</span></h2>
+<p class="small">Producing food and managing land, water and ecosystems sustainably.</p>
+<ul><li><a href="n/agri.production.html">Agricultural production</a> <span class="small">8 topics</span></li><li><a href="n/agri.food.html">Food science and nutrition</a> <span class="small">3 topics</span></li><li><a href="n/agri.environment.html">Environmental science</a> <span class="small">9 topics</span></li></ul>
+<h2><a href="n/info.html">Information science</a> <span class="small">36 topics</span></h2>
+<p class="small">How knowledge is organised, described, stored, found and preserved.</p>
+<ul><li><a href="n/info.organisation.html">Knowledge organisation</a> <span class="small">10 topics</span></li><li><a href="n/info.retrieval.html">Retrieval and use</a> <span class="small">7 topics</span></li><li><a href="n/info.society.html">Information in society</a> <span class="small">8 topics</span></li></ul>
+<h2><a href="n/sport.html">Sport and exercise science</a> <span class="small">36 topics</span></h2>
+<p class="small">How the body responds to exercise, how movement works, and how training and sport are managed.</p>
+<ul><li><a href="n/sport.physiology.html">Exercise physiology</a> <span class="small">8 topics</span></li><li><a href="n/sport.biomechanics.html">Biomechanics</a> <span class="small">5 topics</span></li><li><a href="n/sport.psychology.html">Sport psychology</a> <span class="small">3 topics</span></li><li><a href="n/sport.practice.html">Assessment and practice</a> <span class="small">6 topics</span></li></ul>
+<h2><a href="n/sw.html">Social work</a> <span class="small">38 topics</span></h2>
+<p class="small">Professional help for people in difficulty, and the systems and law around it.</p>
+<ul><li><a href="n/sw.foundations.html">Foundations</a> <span class="small">3 topics</span></li><li><a href="n/sw.practice.html">Practice</a> <span class="small">12 topics</span></li><li><a href="n/sw.fields.html">Fields of practice</a> <span class="small">12 topics</span></li></ul>
+<footer>Built from 2,760 nodes and 3,605 prerequisite links. Generated as plain HTML.</footer>
+</main>
 
-<script type="module">
-import init, * as bindings from '/prerequisites-c079120378c24a5c.js';
-const wasm = await init({ module_or_path: '/prerequisites-c079120378c24a5c_bg.wasm' });
-
-
-window.wasmBindings = bindings;
-
-
-dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
-
+<script>
+(function () {
+  var input = document.getElementById('q');
+  var hits = document.getElementById('hits');
+  var data = null;
+  function load(cb) {
+    if (data) return cb();
+    fetch('data/search.json').then(function (r) { return r.json(); }).then(function (d) {
+      data = d; cb();
+    }).catch(function () {});
+  }
+  function render() {
+    var q = input.value.trim().toLowerCase();
+    hits.innerHTML = '';
+    if (!q || !data) return;
+    var out = [];
+    for (var i = 0; i < data.length && out.length < 24; i++) {
+      var t = data[i];
+      if (t.t.toLowerCase().indexOf(q) >= 0 || t.d.toLowerCase().indexOf(q) >= 0) out.push(t);
+    }
+    if (!out.length) { hits.innerHTML = '<li class="small">Nothing matches that.</li>'; return; }
+    hits.innerHTML = out.map(function (t) {
+      return '<li><a href="n/' + t.i + '.html">' + t.h + '</a> <span class="small">' + t.p + '</span></li>';
+    }).join('');
+  }
+  input.addEventListener('input', function () { load(render); });
+  input.addEventListener('focus', function () { load(function () {}); });
+  var q0 = new URLSearchParams(location.search).get('q');
+  if (q0) { input.value = q0; load(render); }
+})();
 </script>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<style>
-  html, body { margin:0; background:#fff; color:#111; }
-  body { font:16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; padding:26px 20px 170px; }
-  #tree { max-width:720px; margin:0 auto; }
-  .row { margin:0; }
-  .kids { display:grid; grid-template-rows:0fr; transition:grid-template-rows 220ms ease; }
-  .kids > .inner { overflow:clip; min-height:0; padding-left:18px; border-left:1px solid #e3e3e3; }
-  .kids.open { grid-template-rows:1fr; }
-  .badge { display:block; font-size:11px; color:#5f5f5f; padding:0 0 2px 23px; }
-  .more { font-size:12px; color:#6b6b6b;
-          background:#fff; padding:6px 0 6px 22px; border-top:1px solid #eee; }
-  @media (prefers-reduced-motion: reduce) { .kids { transition:none; } }
-  .k { appearance:none; -webkit-appearance:none; background:none; border:0; padding:3px 0; margin:0;
-       font:inherit; color:inherit; text-align:left; cursor:pointer; display:flex; align-items:baseline;
-       gap:8px; width:100%; }
-  .k .ic { width:15px; min-width:15px; height:15px; flex:none; align-self:center; color:#767676; display:block; }
-  .k.leaf .ic { color:#767676; }
-  .k:hover { text-decoration:underline; text-underline-offset:2px; }
-  .k.leaf { cursor:default; }
-  .k.leaf:hover { text-decoration:none; }
-  .hint { max-width:720px; margin:0 auto 18px; color:#5a5a5a; font-size:13px; }
-  #detail { position:fixed; left:0; right:0; bottom:0; z-index:20; background:#fff;
-            border-top:1px solid #d8d8d8; box-shadow:0 -2px 10px rgba(0,0,0,.07); font-size:13px; }
-  #detail > .inner { max-width:720px; margin:0 auto; padding:10px 20px 14px; }
-  #detail.empty { color:#5f5f5f; }
-  #detail .code { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; color:#6b6b6b; font-size:12px; }
-  #detail h2 { font-size:15px; margin:2px 0 4px; }
-  #detail .path { color:#5f5f5f; margin:0 0 6px; }
-  #detail .def { margin:0 0 6px; max-height:5.6em; overflow:auto; }
-  #detail .meta { color:#555; margin:0 0 2px; }
-  #search { max-width:720px; margin:0 auto 16px; }
-  #search input { width:100%; box-sizing:border-box; font:inherit; padding:9px 11px;
-                  border:1px solid #c9c9c9; border-radius:8px; color:#111; background:#fff; }
-  #search input:focus { outline:2px solid #111; outline-offset:1px; }
-  .results { max-width:720px; margin:0 auto; }
-  @media (max-width:700px){
-    body { font-size:17px; padding-bottom:200px; }
-    .k { min-height:44px; padding:9px 0; }
-    #detail > .inner { padding:10px 16px 12px; }
-  }
-</style>
-<link rel="modulepreload" href="/prerequisites-c079120378c24a5c.js" crossorigin="anonymous" integrity="sha384-CFiPNEPCYn7C+9A8Ia2s4ipUuIQdLag2x1P+55j8kRxj1tAZlEMi/Rmk8cw40Gxb"><link rel="preload" href="/prerequisites-c079120378c24a5c_bg.wasm" crossorigin="anonymous" integrity="sha384-8L8EwQDFrLUKsd2oVWmS45GFOHGwf5pce668idNPoVkD2V8V+dndKB5ouP57+AaS" as="fetch" type="application/wasm"></head>
-<body>
-<div style="max-width:720px;margin:0 auto 10px;font-size:13px"><a href="https://harisfarrasi.tech" style="color:#888;text-decoration:none">← harisfarrasi.tech</a></div>
-
-<noscript>This page is a Rust + WebAssembly app and needs JavaScript and WebAssembly enabled.</noscript>
 </body>
 </html>
